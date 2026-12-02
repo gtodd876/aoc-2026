@@ -36,7 +36,7 @@ main :: proc() {
 		append(&number_counts, {number, count})
 	}
 
-	slice.sort_by(number_counts[:], proc(a: Frequency, b: Frequency) -> bool { return a.count > b.count})
+	slice.sort_by(number_counts[:], proc(a: Frequency, b: Frequency) -> bool { return a.count < b.count}) // part 1 a.count > b.count
 	fmt.printfln("number: %d, count: %d", number_counts[0].number, number_counts[0].count)
 	fmt.printfln("number: %d, count: %d", number_counts[1].number, number_counts[1].count)
 	fmt.printfln("number: %d, count: %d", number_counts[2].number, number_counts[2].count)
